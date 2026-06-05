@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mohib Bekalti — Innovation × AgriTech × Code</title>
+  <meta name="description" content="Industrial computing engineer building at the intersection of agrifood innovation, AI, and the web. Currently leading CircularIQ at LUM University × CIHEAM Bari." />
+  <meta name="theme-color" content="#0a0f0a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mohib Bekalti — Innovation × AgriTech × Code" />
+  <meta property="og:description" content="Innovation Manager, AI/AgriTech entrepreneur, and full-stack engineer. CircularIQ founder." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/photo.png" />
+
+  <!-- Favicon: SVG monogram with accent dot -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0f0a'/><text x='50%25' y='55%25' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23a3e635' text-anchor='middle' dominant-baseline='middle'>m</text><circle cx='25' cy='8' r='3' fill='%23a3e635'/></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Loader before React mounts */
+    .preload {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      background: var(--bg); z-index: 999; transition: opacity 0.4s ease;
+      font-family: var(--font-mono); color: var(--text-muted); font-size: 12px;
+      letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .preload.gone { opacity: 0; pointer-events: none; }
+    .preload .dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+      margin-right: 12px; animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Arabic font when RTL */
+    [dir="rtl"] {
+      --font-display: "Noto Naskh Arabic", "Syne", serif;
+      --font-body: "Noto Naskh Arabic", "DM Sans", system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="preload" id="preload">
+    <span class="dot"></span>
+    <span>loading mohib.bekalti</span>
+  </div>
+
+  <div id="root"></div>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Data + i18n (plain JS) -->
+  <script src="data.js"></script>
+
+  <!-- Tweaks shell -->
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+  <!-- Hooks & icons (shared) -->
+  <script type="text/babel" src="components/hooks.jsx"></script>
+  <script type="text/babel" src="components/icons.jsx"></script>
+
+  <!-- Components -->
+  <script type="text/babel" src="components/nav.jsx"></script>
+  <script type="text/babel" src="components/hero.jsx"></script>
+  <script type="text/babel" src="components/about.jsx"></script>
+  <script type="text/babel" src="components/skills.jsx"></script>
+  <script type="text/babel" src="components/experience.jsx"></script>
+  <script type="text/babel" src="components/featured.jsx"></script>
+  <script type="text/babel" src="components/projects.jsx"></script>
+  <script type="text/babel" src="components/education.jsx"></script>
+  <script type="text/babel" src="components/contact.jsx"></script>
+
+  <!-- App -->
+  <script type="text/babel" src="app.jsx"></script>
+
+  <script>
+    // Hide preloader once React has rendered
+    const hidePreload = () => {
+      const root = document.getElementById("root");
+      if (root && root.children.length > 0) {
+        document.getElementById("preload").classList.add("gone");
+      } else {
+        setTimeout(hidePreload, 80);
+      }
+    };
+    setTimeout(hidePreload, 400);
+  </script>
+</body>
+</html>

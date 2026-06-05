@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohib Bekalti — Innovation Manager & AgriTech Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f0d;
+    --bg2: #111710;
+    --bg3: #161e14;
+    --card: #0f150d;
+    --border: rgba(106,187,82,0.12);
+    --border-bright: rgba(106,187,82,0.28);
+    --green: #6abb52;
+    --green-dim: #4a8a38;
+    --green-glow: rgba(106,187,82,0.08);
+    --text: #e8f0e4;
+    --text2: #9aad92;
+    --text3: #5a6e56;
+    --accent: #a8e090;
+    --gold: #c8a84b;
+    --gold-dim: rgba(200,168,75,0.15);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.1rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,15,13,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--accent); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.875rem; font-weight: 400; transition: color 0.2s; letter-spacing: 0.04em; text-transform: uppercase; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--green); color: #0a0f0d; padding: 0.5rem 1.2rem; border-radius: 100px; font-size: 0.875rem; font-weight: 600; text-decoration: none; font-family: 'Syne', sans-serif; transition: all 0.2s; }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(106,187,82,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(106,187,82,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+  .hero-orb {
+    position: absolute; right: -10%; top: 10%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(106,187,82,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; max-width: 900px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--green-glow); border: 1px solid var(--border-bright);
+    border-radius: 100px; padding: 0.35rem 1rem;
+    font-size: 0.78rem; color: var(--green); font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--text2); font-weight: 300;
+    max-width: 560px; margin-top: 1.5rem; line-height: 1.8;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 2rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .tag {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.3rem 0.9rem;
+    font-size: 0.8rem; color: var(--text2);
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--green); color: #0a0f0d;
+    padding: 0.75rem 1.8rem; border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--text);
+    padding: 0.75rem 1.8rem; border-radius: 100px;
+    border: 1px solid var(--border-bright);
+    font-family: 'Syne', sans-serif; font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-secondary:hover { border-color: var(--green); color: var(--accent); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem; padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.1rem; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.75rem; color: var(--green); font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--green); }
+  .section-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.15; margin-bottom: 3rem;
+    max-width: 600px;
+  }
+  .max-w { max-width: 1100px; margin: 0 auto; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--text2); margin-bottom: 1.2rem; font-size: 1rem; line-height: 1.85; }
+  .about-text p strong { color: var(--accent); font-weight: 500; }
+  .about-values { display: flex; flex-direction: column; gap: 1rem; }
+  .value-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .value-card:hover { border-color: var(--border-bright); }
+  .value-icon { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .value-title { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+  .value-desc { font-size: 0.83rem; color: var(--text3); line-height: 1.6; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-group {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    transition: all 0.25s;
+  }
+  .skill-group:hover { border-color: var(--border-bright); transform: translateY(-3px); }
+  .skill-group-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }
+  .skill-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--green-glow); border: 1px solid var(--border-bright);
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .skill-group-title { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-pill {
+    background: rgba(106,187,82,0.08); border: 1px solid rgba(106,187,82,0.15);
+    border-radius: 100px; padding: 0.2rem 0.7rem;
+    font-size: 0.75rem; color: var(--text2);
+  }
+  .soft-pill {
+    background: var(--gold-dim); border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 100px; padding: 0.25rem 0.8rem;
+    font-size: 0.78rem; color: var(--gold);
+    display: flex; align-items: center; gap: 0.35rem;
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--green), transparent);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2.45rem; top: 0.35rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green); border: 2px solid var(--bg);
+    box-shadow: 0 0 0 3px rgba(106,187,82,0.2);
+  }
+  .timeline-item.featured .timeline-dot { width: 14px; height: 14px; left: -2.6rem; top: 0.2rem; box-shadow: 0 0 0 5px rgba(106,187,82,0.15); }
+  .exp-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem 1.75rem;
+    transition: all 0.25s;
+  }
+  .exp-card:hover { border-color: var(--border-bright); }
+  .timeline-item.featured .exp-card { border-color: rgba(106,187,82,0.25); background: rgba(106,187,82,0.04); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .exp-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); }
+  .exp-company { font-size: 0.85rem; color: var(--green); font-weight: 500; margin-top: 0.15rem; }
+  .exp-date { font-size: 0.78rem; color: var(--text3); white-space: nowrap; }
+  .exp-desc { font-size: 0.875rem; color: var(--text2); margin-top: 0.75rem; line-height: 1.75; }
+  .exp-bullets { margin-top: 0.75rem; padding-left: 1rem; }
+  .exp-bullets li { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.35rem; line-height: 1.65; }
+  .exp-bullets li::marker { color: var(--green); }
+  .featured-badge {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    background: var(--green-glow); border: 1px solid var(--border-bright);
+    border-radius: 100px; padding: 0.2rem 0.65rem;
+    font-size: 0.72rem; color: var(--green); font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover { border-color: var(--border-bright); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-card.flagship { border-color: rgba(106,187,82,0.3); grid-column: span 2; }
+  .project-emoji { font-size: 2rem; margin-bottom: 1rem; }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: 0.35rem; }
+  .project-org { font-size: 0.8rem; color: var(--green); margin-bottom: 0.75rem; }
+  .project-desc { font-size: 0.875rem; color: var(--text2); line-height: 1.75; margin-bottom: 1rem; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .project-tech span {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 100px; padding: 0.18rem 0.6rem;
+    font-size: 0.72rem; color: var(--text3);
+  }
+  .project-award {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    background: var(--gold-dim); border: 1px solid rgba(200,168,75,0.25);
+    border-radius: 100px; padding: 0.25rem 0.75rem;
+    font-size: 0.75rem; color: var(--gold); margin-top: 0.75rem;
+  }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem 1.75rem;
+    transition: all 0.25s;
+  }
+  .edu-card:hover { border-color: var(--border-bright); }
+  .edu-card.primary { border-color: rgba(106,187,82,0.25); background: rgba(106,187,82,0.03); }
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+  .edu-school { font-size: 0.85rem; color: var(--green); font-weight: 500; margin-bottom: 0.2rem; }
+  .edu-field { font-size: 0.82rem; color: var(--text2); margin-bottom: 0.2rem; }
+  .edu-date { font-size: 0.78rem; color: var(--text3); }
+  .edu-note { font-size: 0.8rem; color: var(--text2); margin-top: 0.75rem; line-height: 1.6; border-top: 1px solid var(--border); padding-top: 0.75rem; }
+
+  /* CERTS */
+  .certs-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cert-badge {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.6rem 1rem;
+    font-size: 0.82rem; color: var(--text2);
+    transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .cert-badge:hover { border-color: var(--border-bright); color: var(--text); }
+  .cert-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* CONTACT */
+  .contact-box {
+    background: linear-gradient(135deg, var(--bg3), rgba(106,187,82,0.04));
+    border: 1px solid rgba(106,187,82,0.2);
+    border-radius: 20px; padding: 3.5rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: ''; position: absolute; inset: -1px;
+    background: linear-gradient(135deg, transparent 40%, rgba(106,187,82,0.06));
+    border-radius: inherit; pointer-events: none;
+  }
+  .contact-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1rem; }
+  .contact-sub { color: var(--text2); max-width: 420px; margin: 0 auto 2rem; font-size: 1rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.4rem; border-radius: 100px;
+    border: 1px solid var(--border-bright); color: var(--text2);
+    text-decoration: none; font-size: 0.875rem; transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--green); color: var(--accent); }
+  .contact-link.email { background: var(--green); color: #0a0f0d; border-color: var(--green); font-weight: 600; }
+  .contact-link.email:hover { background: var(--accent); }
+
+  /* FOOTER */
+  footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--text3); font-size: 0.8rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .project-card.flagship { grid-column: span 1; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MB</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:bekalti.mohib@gmail.com" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span></span> Open to work · Bari, Italy</div>
+    <h1>Mohib Bekalti<br><em>Innovation Manager</em><br>& AgriTech Engineer</h1>
+    <p class="hero-sub">Industrial Computing Engineer building AI-powered solutions at the intersection of agrifood innovation, web engineering, and circular economy systems.</p>
+    <div class="hero-tags">
+      <span class="tag">🌱 AgriTech</span>
+      <span class="tag">🤖 AI & IoT</span>
+      <span class="tag">🌐 Full-Stack Web Dev</span>
+      <span class="tag">♻️ Circular Economy</span>
+      <span class="tag">🚀 E-commerce</span>
+      <span class="tag">🇲🇦🇹🇳🇮🇹 Mediterranean Focus</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View my projects →</a>
+      <a href="https://www.linkedin.com/in/mohib-bekalti" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">International Hackathons</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">AgriTech Projects</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--bg2);">
+  <div class="max-w">
+    <div class="section-label">About me</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">Technology that creates real-world impact</h2>
+        <p>I'm a <strong>Computer Science Engineer</strong> who codes, builds robots, launches startups, and designs innovation strategies — often all at once. My work sits at a rare intersection: technical depth meets entrepreneurial drive meets Mediterranean agrifood challenges.</p>
+        <p>From designing <strong>autonomous farming robots</strong> at ENET'Com to building a <strong>wastewater valorisation platform</strong> at LUM University × CIHEAM Bari, I've always been drawn to the problems that matter most: food safety, sustainability, and digital transformation of traditional sectors.</p>
+        <p>Currently based in <strong>Bari, Italy</strong>, completing my International Master's in Open Innovation & Youth Entrepreneurship. I thrive in cross-cultural, cross-disciplinary teams and I'm eager to contribute to roles in AgriTech product development, software engineering, or innovation consulting.</p>
+      </div>
+      <div class="about-values">
+        <div class="value-card">
+          <div class="value-icon">🔭</div>
+          <div class="value-title">Systems thinking</div>
+          <div class="value-desc">I don't just write code — I see the full picture. From sensor to server, from farmer to market, I design solutions that work end-to-end.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-title">Cross-cultural collaboration</div>
+          <div class="value-desc">Fluent in Arabic, French, and English, I've worked with international teams across Tunisia, Italy, and the broader Mediterranean. Collaboration is how I do my best work.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Bias towards action</div>
+          <div class="value-desc">I launched an e-commerce brand solo, built a robot in a year, and shipped a full-stack MVP in an academic program. I don't wait for perfect — I build, test, and iterate.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <div class="value-title">Impact-driven mindset</div>
+          <div class="value-desc">Every project I take on has a real-world purpose — food safety, sustainable agriculture, or economic empowerment. Technology is the tool, impact is the goal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="max-w">
+    <div class="section-label">What I bring</div>
+    <h2 class="section-title">Skills & expertise</h2>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:0.85rem; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1rem;">Technical skills</h3>
+    <div class="skills-grid" style="margin-bottom:3rem;">
+      <div class="skill-group">
+        <div class="skill-group-header">
+          <div class="skill-icon">🌐</div>
+          <div class="skill-group-title">Web Development</div>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Laravel</span><span class="skill-pill">Vue.js</span><span class="skill-pill">PHP</span>
+          <span class="skill-pill">HTML5 / CSS3</span><span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">MySQL</span><span class="skill-pill">RESTful APIs</span>
+          <span class="skill-pill">Bootstrap</span><span class="skill-pill">WordPress / WooCommerce</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-header">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-group-title">DevOps & Engineering</div>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Docker</span><span class="skill-pill">CI/CD</span><span class="skill-pill">Git / GitHub</span>
+          <span class="skill-pill">PHPUnit</span><span class="skill-pill">TDD</span>
+          <span class="skill-pill">Linux</span><span class="skill-pill">Agile / Scrum</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-header">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-group-title">AI, IoT & Robotics</div>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">ROS2</span><span class="skill-pill">C / C++</span><span class="skill-pill">Python</span>
+          <span class="skill-pill">Arduino / ESP32</span><span class="skill-pill">LabVIEW</span>
+          <span class="skill-pill">Autonomous navigation</span>
+          <span class="skill-pill">Embedded systems</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-header">
+          <div class="skill-icon">📈</div>
+          <div class="skill-group-title">Digital Marketing & E-commerce</div>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Meta Ads</span><span class="skill-pill">SEO</span>
+          <span class="skill-pill">Google Analytics</span><span class="skill-pill">A/B Testing</span>
+          <span class="skill-pill">Canva</span><span class="skill-pill">Dropshipping</span>
+          <span class="skill-pill">ROAS optimization</span>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:0.85rem; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1rem;">Soft skills & human strengths</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+      <span class="soft-pill">🎯 Problem-solving under pressure</span>
+      <span class="soft-pill">🌍 Cross-cultural communication</span>
+      <span class="soft-pill">🧭 Project leadership</span>
+      <span class="soft-pill">💡 Creative innovation thinking</span>
+      <span class="soft-pill">🤝 Stakeholder management</span>
+      <span class="soft-pill">🚀 Entrepreneurial mindset</span>
+      <span class="soft-pill">📣 Public speaking & pitching</span>
+      <span class="soft-pill">⏱️ Delivery under constraints</span>
+      <span class="soft-pill">🔄 Adaptability & resilience</span>
+      <span class="soft-pill">🧩 Systems thinking</span>
+      <span class="soft-pill">📊 Data-driven decision making</span>
+      <span class="soft-pill">🌱 Sustainability mindset</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--bg2);">
+  <div class="max-w">
+    <div class="section-label">Work history</div>
+    <h2 class="section-title">Professional experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item featured">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="featured-badge">✦ Featured · Current</div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Innovation Project Lead — CircularIQ</div>
+              <div class="exp-company">LUM University × CIHEAM Bari</div>
+            </div>
+            <div class="exp-date">Oct 2025 – Present · Bari, Italy</div>
+          </div>
+          <div class="exp-desc">Designed and built CircularIQ, a full-stack agrifood wastewater intelligence platform from concept to working MVP within a cross-disciplinary academic-industry program.</div>
+          <ul class="exp-bullets">
+            <li>Partnered with <strong>Giovanni Putignano & Figli S.r.l.</strong>, a Puglia wastewater engineering firm, as the first pilot operator</li>
+            <li>Developed an AI-powered scoring engine ranking 6 circular valorisation pathways (algae, struvite, biogas, etc.) for agrifood wastewater streams</li>
+            <li>Created <strong>WasteMap</strong>, a B2B certified circular output marketplace targeting Mediterranean agrifood producers</li>
+            <li>Designed EU ESPR-ready Circular Passports with 4-layer digital certification (regulatory, process audit, circular claim, on-chain traceability)</li>
+            <li>Presented to CIHEAM Bari faculty, LUM University evaluators, and industry stakeholders including Andriani, Betacom, and Intesa Sanpaolo</li>
+          </ul>
+          <div class="project-tech">
+            <span>Full-stack development</span><span>AI/ML</span><span>Circular Economy</span><span>Agrifood</span><span>B2B marketplace</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item featured">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="featured-badge">✦ Founder</div>
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Founder & E-commerce Manager</div>
+              <div class="exp-company">B.M. Shops · Self-employed</div>
+            </div>
+            <div class="exp-date">Jul 2024 – Present · Tunisia</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Launched and scaled a dropshipping e-commerce brand from 0, managing marketing, logistics, and customer operations independently</li>
+            <li>Built and optimised Meta Ads campaigns achieving consistent ROAS, reducing cost-per-click by ~30% through iterative A/B testing</li>
+            <li>Designed the full storefront on WooCommerce/WordPress, improving conversion rate through SEO and UX optimisation</li>
+            <li>Managed end-to-end order fulfilment pipeline handling 50+ monthly transactions across a supplier network</li>
+          </ul>
+          <div class="project-tech"><span>WooCommerce</span><span>Meta Ads</span><span>SEO</span><span>Google Analytics</span><span>Canva</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Web Developer</div>
+              <div class="exp-company">Solvers — Go Nearshore · Internship</div>
+            </div>
+            <div class="exp-date">Mar 2023 – Sep 2023 · 7 mos · Remote, Tunisia</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Developed RESTful APIs using PHP Laravel for a construction site supervision application</li>
+            <li>Built responsive Vue.js interfaces, increasing front-end performance by 50%</li>
+            <li>Implemented CI/CD pipelines with GitHub for rapid, reliable software delivery</li>
+            <li>Drove rigorous testing via PHPUnit and maintained application quality through version evolution</li>
+          </ul>
+          <div class="project-tech"><span>Laravel</span><span>Vue.js</span><span>MySQL</span><span>CI/CD</span><span>PHPUnit</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Web Developer Intern</div>
+              <div class="exp-company">Visteon Corporation</div>
+            </div>
+            <div class="exp-date">Jul 2022 – Sep 2022 · 3 mos · Tunis, Tunisia</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Coordinated with 6 department heads to document 100% of technical requirements for an internal web platform</li>
+            <li>Designed responsive UI in HTML, CSS, and JavaScript using Bootstrap, reducing design-to-delivery time by 2 weeks</li>
+            <li>Ensured cross-browser compatibility across 3 major browsers</li>
+          </ul>
+          <div class="project-tech"><span>HTML/CSS/JS</span><span>Bootstrap</span><span>Technical documentation</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Project Manager</div>
+              <div class="exp-company">Robotic Club CR RNETCOM · Full-time</div>
+            </div>
+            <div class="exp-date">Jun 2021 – Jun 2022 · 1 yr · Sfax, Tunisia</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Led a team of 8 engineers to design and 3D-print a robotic arm controlled via Arduino and a custom mobile application</li>
+            <li>Designed and built an autonomous multifunctional agricultural robot using AI-based navigation, reducing manual intervention by 60%</li>
+            <li>Organised 4+ technical workshops and inter-club events, growing membership by 35%</li>
+          </ul>
+          <div class="project-tech"><span>Arduino</span><span>AI navigation</span><span>Team leadership</span><span>3D printing</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-title">Software Developer Intern</div>
+              <div class="exp-company">MegaDev</div>
+            </div>
+            <div class="exp-date">Jun 2021 – Jul 2021 · 2 mos · Djerba, Tunisia</div>
+          </div>
+          <ul class="exp-bullets">
+            <li>Built a full web app in HTML, CSS, and JavaScript to remotely control an agricultural system, reducing manual monitoring by 50%</li>
+            <li>Programmed an agricultural prototype using ESP32, C/C++, and LabVIEW with real-time sensor response under 200ms</li>
+          </ul>
+          <div class="project-tech"><span>ESP32</span><span>C/C++</span><span>LabVIEW</span><span>IoT</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="max-w">
+    <div class="section-label">Featured work</div>
+    <h2 class="section-title">Projects & innovations</h2>
+    <div class="projects-grid">
+
+      <div class="project-card flagship">
+        <div class="project-emoji">♻️</div>
+        <div class="project-title">CircularIQ</div>
+        <div class="project-org">LUM University × CIHEAM Bari — with Giovanni Putignano & Figli</div>
+        <div class="project-desc">An AI-powered wastewater valorisation intelligence platform for Mediterranean agrifood operators. CircularIQ analyzes agrifood wastewater streams and ranks the most viable circular economy pathways — from algae biomass to struvite recovery to biogas production — using a multi-criteria AI scoring engine. The platform also includes WasteMap, a B2B marketplace for certified circular outputs, and EU ESPR-compliant Circular Passports with on-chain traceability.</div>
+        <div class="project-tech">
+          <span>Full-stack MVP</span><span>AI scoring engine</span><span>B2B marketplace</span><span>Circular Passports</span><span>EU ESPR compliance</span><span>Mediterranean agrifood</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-emoji">🍄</div>
+        <div class="project-title">Myco-Sentinels</div>
+        <div class="project-org">Hack4SaferPlates 2025 — FAO × SFDA</div>
+        <div class="project-desc">An AI-powered food safety system for early detection of mycotoxin contamination in the agrifood supply chain. Designed to give food safety control back to producers and regulators across the Mediterranean region.</div>
+        <div class="project-tech"><span>AI / ML</span><span>Food safety</span><span>AgriTech</span><span>Supply chain</span></div>
+        <div class="project-award">🏆 Recognized · Hack4SaferPlates 2025 (FAO & SFDA)</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-emoji">🤖</div>
+        <div class="project-title">Autonomous Agricultural Robot</div>
+        <div class="project-org">R&D Project — ESSE Lab, Sfax · RNETCOM Robotic Club</div>
+        <div class="project-desc">Designed and developed a multifunctional autonomous robot for precision farming — covering plowing, spraying, and AI-based navigation. Reduced manual intervention in precision farming tasks by 60%. Built over 12 months with a team of 8 engineers on a constrained hardware budget.</div>
+        <div class="project-tech"><span>ROS2</span><span>Arduino</span><span>AI navigation</span><span>C/C++</span><span>3D printing</span><span>IoT</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-emoji">🛒</div>
+        <div class="project-title">B.M. Shops</div>
+        <div class="project-org">Self-founded e-commerce brand</div>
+        <div class="project-desc">Built and scaled a dropshipping brand from zero to 50+ monthly transactions. End-to-end solo management: storefront design, Meta Ads campaigns, supplier network, SEO, and conversion optimisation — achieving ~30% reduction in cost-per-click.</div>
+        <div class="project-tech"><span>WooCommerce</span><span>Meta Ads</span><span>SEO/UX</span><span>Google Analytics</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background: var(--bg2);">
+  <div class="max-w">
+    <div class="section-label">Academic background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid" style="margin-bottom:3rem;">
+
+      <div class="edu-card primary">
+        <div class="featured-badge">✦ Current</div>
+        <div class="edu-degree">International First Level Master's</div>
+        <div class="edu-school">LUM University × CIHEAM Bari — Bari, Italy</div>
+        <div class="edu-field">Open Innovation & Youth Entrepreneurship in the Mediterranean Agrifood Sector</div>
+        <div class="edu-date">October 2025 – June 2026</div>
+        <div class="edu-note">60 ECTS · 1,500 hours · Taught entirely in English. Programme partners: Andriani SpA · Betacom · Intesa Sanpaolo · Giovanni Putignano & Figli · MIP Network · Almacube (Univ. Bologna spin-off) · LUM Strategy Innovation. Activities: Hack4SaferPlates 2025 · CIHEAM Innovation Labs · Agrifood company field visits (Primoljo, Tricase laboratories).</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-degree">Diplôme d'ingénieur</div>
+        <div class="edu-school">ENET'Com — École Nationale d'Électronique et des Télécommunications de Sfax</div>
+        <div class="edu-field">Industrial Computer Engineering (Ingénierie informatique industrielle)</div>
+        <div class="edu-date">2021 – September 2023</div>
+        <div class="edu-note">Activities: Project Manager of the Robotic Club. Focus areas: embedded systems, autonomous robotics, software engineering.</div>
+      </div>
+
+      <div class="edu-card">
+        <div class="edu-degree">DEUPC — Diploma of Undergraduate University Studies</div>
+        <div class="edu-school">IPEIM — Institut Préparatoire aux Études d'Ingénieurs de Monastir</div>
+        <div class="edu-field">Engineering Technology, General</div>
+        <div class="edu-date">September 2018 – July 2021</div>
+        <div class="edu-note">Ranked 297 / 756 in the national competitive entrance exam to engineering schools. Activities: Events Club.</div>
+      </div>
+
+    </div>
+
+    <h3 style="font-family:'Syne',sans-serif; font-size:0.85rem; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:1.2rem;">Certifications & awards</h3>
+    <div class="certs-grid">
+      <div class="cert-badge"><span class="cert-dot"></span>Hack4SaferPlates 2025 — FAO × SFDA</div>
+      <div class="cert-badge"><span class="cert-dot"></span>Hack4SaferPlates 2025 — SFDA (Saudi Food & Drug Authority)</div>
+      <div class="cert-badge"><span class="cert-dot"></span>NASA International Space Apps Challenge 2022</div>
+      <div class="cert-badge"><span class="cert-dot"></span>Introduction to Test Driven Development (TDD)</div>
+      <div class="cert-badge"><span class="cert-dot"></span>Continuous Integration & Continuous Delivery (CI/CD)</div>
+      <div class="cert-badge"><span class="cert-dot"></span>Introduction to DevOps</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="contact-box">
+      <div class="section-label" style="justify-content:center;">Let's connect</div>
+      <h2 class="contact-title">Open to new opportunities</h2>
+      <p class="contact-sub">Looking for roles in AgriTech, Open Innovation, Software Engineering, or Food Systems — on-site, hybrid, or remote. Let's build something that matters.</p>
+      <div class="contact-links">
+        <a href="mailto:bekalti.mohib@gmail.com" class="contact-link email">✉️ bekalti.mohib@gmail.com</a>
+        <a href="https://www.linkedin.com/in/mohib-bekalti" target="_blank" class="contact-link">LinkedIn ↗</a>
+        <a href="tel:+393520836451" class="contact-link">📱 +39 352 083 6451</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Mohib Bekalti — Innovation Manager & AgriTech Engineer</div>
+  <div>Bari, Italy · Available for hire</div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-card, .project-card, .edu-card, .skill-group, .value-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.25s, box-shadow 0.25s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
